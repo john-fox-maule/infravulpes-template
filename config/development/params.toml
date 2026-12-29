@@ -10,4 +10,6 @@ defaultBackgroundImage = "images/background.svg"
   layout = "landing"
 
 [list]
+  cardView = true
   orderByWeight = true
+  showCards = true
