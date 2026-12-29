@@ -78,6 +78,17 @@ for core in "${cores[@]}"; do
   fi
 done
 
+# Create authors.
+authors=("john-fox-maule")
+for author in "${authors[@]}"; do
+  if ! [ -f $content/authors/$author/_index.md ]; then
+    hugo new content $content/authors/$author/_index.md
+
+    # Change draft.
+    sed -e "s/draft = true/draft = false/g" -i $content/authors/$author/_index.md
+  fi
+done
+
 # Create infrastructure pillars.
 declare -A leads=(
   ["automation-and-devops"]="Engineering Infrastructure Through Code"
