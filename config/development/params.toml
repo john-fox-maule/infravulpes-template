@@ -1,6 +1,10 @@
 backgroundCanvas = true
 colorScheme = "burufugu"
 defaultAppearance = "dark"
+defaultBackgroundImage = "images/background.svg"
+
+[header]
+  layout = "floating"
 
 [homepage]
   layout = "landing"
