@@ -37,7 +37,7 @@
 			"requireLocalPort": true
 		}
 	},
-	"postAttachCommand": "chmod +x ./install.sh && bash ./install.sh",
+	"postAttachCommand": "bash ./install.sh",
 	"postCreateCommand": "npm i -g blowfish-tools",
 	"postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}"
 }
