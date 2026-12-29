@@ -78,11 +78,14 @@ for core in "${cores[@]}"; do
   fi
 done
 
-# Create authors
+# Create authors.
 authors=("john-fox-maule")
-for author in "${authors[@]}; do
+for author in "${authors[@]}"; do
   if ! [ -f $content/authors/$author/_index.md ]; then
     hugo new content $content/authors/$author/_index.md
+
+    # Change draft.
+    sed -e "s/draft = true/draft = false/g" -i $content/authors/$author/_index.md
   fi
 done
 
