@@ -40,3 +40,24 @@ fi
 if [ -f $toplevel/hugo.toml ]; then
   rm $toplevel/hugo.toml
 fi
+
+# Create landing page.
+if ! [ -f $content/_index.md ]; then
+  hugo new content _index.md
+  
+  # Change draft
+  sed -e "s/draft = true/draft = false/g" -i $content/_index.md
+
+  # Hero
+  sed -i "/draft =/a heroCaption = 'InfraVulpes'" $content/_index.md
+  sed -i "/draft =/a heroImage = 'images/infravulpes.jpg'" $content/_index.md
+  sed -i "/draft =/a heroLead = 'May the Network be with you.'" $content/_index.md
+
+  # Change title
+  sed -e "s/title = ''/title = 'Built for humans.'/g" -i $content/_index.md
+
+  # heroButtons
+  sed -i "/title =/a [[heroButtons]]" $content/_index.md
+  sed -i "/[[heroButtons]]/a url = '/docs/'" $content/_index.md
+  sed -i "/[[heroButtons]]/a label = 'Explore the docs'" $content/_index.md
+fi
