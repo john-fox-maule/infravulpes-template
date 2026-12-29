@@ -61,3 +61,19 @@ if ! [ -f $content/_index.md ]; then
   sed -i "/[[heroButtons]]/a url = '/docs/'" $content/_index.md
   sed -i "/[[heroButtons]]/a label = 'Explore the docs'" $content/_index.md
 fi
+
+# Create core pages.
+cores=("authors" "categories" "docs" "tags")
+for core in "${cores[@]}"; do
+  if ! [ -f $content/$core/_index.md ]; then
+    hugo new $core/_index.md
+
+    # Change draft
+    sed -e "s/draft = true/draft = false/g" -i $content/$core/_index.md
+
+    # Fix Documentation title.
+    if [ $core == "docs" ]; then
+      sed -e "s/Docs/Documentation/g" -i $content/docs/_index.md
+    fi
+  fi
+done
