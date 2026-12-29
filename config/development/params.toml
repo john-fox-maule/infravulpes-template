@@ -8,3 +8,6 @@ defaultBackgroundImage = "images/background.svg"
 
 [homepage]
   layout = "landing"
+
+[list]
+  orderByWeight = true
