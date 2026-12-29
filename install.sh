@@ -77,3 +77,61 @@ for core in "${cores[@]}"; do
     fi
   fi
 done
+
+# Create infrastructure pillars.
+declare -A leads=(
+  ["automation-and-devops"]="Engineering Infrastructure Through Code"
+  ["cloud-and-platforms"]="Building the Foundation for Modern IT"
+  ["compute-and-virtualization"]="Powering Modern Workloads"
+  ["governance-and-architecture"]="Establishing Standards for Sustainable Infrastructure"
+  ["networking-and-connectivity"]="Connecting the Digital World"
+  ["operations-and-monitoring"]="Maintaining Reliability Through Operational Excellence"
+  ["security-and-identity"]="Building Trust into Every Layer"
+  ["storage-and-data"]="Protecting and Delivering Critical Information"
+)
+declare -A pillars=(
+  ["automation-and-devops"]='["Bicep", "CI/CD", "Dev Containers", "Docker", "GitHub", "PowerShell"]'
+  ["cloud-and-platforms"]='["Cloud", "Azure", "Containers", "Hypervisors", "Platforms", "Virtualization"]'
+  ["compute-and-virtualization"]='["Servers"]'
+  ["governance-and-architecture"]='["Asset Management", "Change Management", "Compliance", "ITIL"]'
+  ["networking-and-connectivity"]='["DNS", "DHCP", "Firewall", "Routing", "Switching", "VPN"]'
+  ["operations-and-monitoring"]='["Alerting", "Logging", "Monitoring", "Operations"]'
+  ["security-and-identity"]='["Active Directory", "Microsoft Entra ID"]'
+  ["storage-and-data"]='["Backup", "NAS", "SAN"]'
+)
+
+declare -A weights=(
+  ["automation-and-devops"]="10"
+  ["cloud-and-platforms"]="20"
+  ["compute-and-virtualization"]="30"
+  ["governance-and-architecture"]="40"
+  ["networking-and-connectivity"]="50"
+  ["operations-and-monitoring"]="60"
+  ["security-and-identity"]="70"
+  ["storage-and-data"]="80"
+)
+
+for pillar in ${!pillars[@]}; do
+  if ! [ -f $content/docs/$pillar/_index.md ]; then
+    hugo new content docs/$pillar/_index.md
+
+    # Change draft.
+    sed -e "s/draft = true/draft = false/g" -i $content/docs/$pillar/_index.md
+
+    # Configure tags.
+    sed -i "/draft =/a tags = ${pillars[$pillar]}" $content/docs/$pillar/_index.md
+
+    # Configure weight.
+    sed -i "/title =/a weight = ${weights[$pillar]}" $content/docs/$pillar/_index.md
+
+    # Add leads.
+    sed -i '$a\{{< lead >}}' $content/docs/$pillar/_index.md
+    sed -i "\$a\  ${leads[$pillar]}" $content/docs/$pillar/_index.md
+    sed -i '$a\{{< /lead >}}' $content/docs/$pillar/_index.md
+
+    # Fix DevOps spelling.
+    if [ $pillar == "automation-and-devops" ]; then
+      sed -e "s/Devops/DevOps/g" -i $content/docs/automation-and-devops/_index.md
+    fi
+  fi
+done
