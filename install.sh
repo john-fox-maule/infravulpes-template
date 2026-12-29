@@ -8,6 +8,7 @@ if ! [ -f "$toplevel/go.mod" ]; then
   echo "Initializing Hugo..."
   module=`git config --get remote.origin.url | sed -E 's/https\:\/\///g;s/.git//g'`
   hugo mod init $module
+  hugo mod tidy
 else
   echo "Checking for updates..."
   hugo mod get -u
