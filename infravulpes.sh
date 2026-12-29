@@ -79,7 +79,7 @@ for core in "${cores[@]}"; do
 done
 
 # Create authors
-authors = ("john-fox-maule")
+authors=("john-fox-maule")
 for author in "${authors[@]}; do
   if ! [ -f $content/authors/$author/_index.md ]; then
     hugo new content $content/authors/$author/_index.md
