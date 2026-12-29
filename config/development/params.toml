@@ -1,0 +1,6 @@
+backgroundCanvas = true
+colorScheme = "burufugu"
+defaultAppearance = "dark"
+
+[homepage]
+  layout = "landing"
