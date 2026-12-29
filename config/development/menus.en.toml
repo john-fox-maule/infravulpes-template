@@ -1,0 +1,25 @@
+[[main]]
+  name = "Docs"
+  pageRef = "docs"
+  weight = 30
+
+[[main]]
+  name = "GitHub"
+  pre = "github"
+  url = "https://github.com/john-fox-maule/infravulpes-template"
+  weight = 80
+
+[[footer]]
+  name = "Authors"
+  pageRef = "authors"
+  weight = 10
+
+[[footer]]
+  name = "Categories"
+  pageRef = "categories"
+  weight = 20
+
+[[footer]]
+  name = "Tags"
+  pageRef = "tags"
+  weight = 30
