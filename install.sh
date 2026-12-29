@@ -1,0 +1,41 @@
+#!/bin/bash
+
+toplevel=`git rev-parse --show-toplevel`
+content="$toplevel/content"
+
+# Have module been initialized.
+if ! [ -f "$toplevel/go.mod" ]; then
+  echo "Initializing Hugo..."
+  module=`git config --get remote.origin.url | sed -E 's/https\:\/\///g;s/.git//g'`
+  hugo mod init $module
+else
+  echo "Checking for updates..."
+  hugo mod get -u
+fi
+
+# Build
+if ! [ -f $toplevel/.hugo_build.lock ]; then
+  echo "Creating site..."
+  hugo new site . --force
+fi
+
+# Check for default config files.
+configurations=("hugo.toml" "languages.en.toml" "markup.toml" "menus.en.toml" "params.toml")
+for configuration in ${configurations[@]}; do
+  if ! [ -f $toplevel/config/_default/$configuration ]; then
+    wget https://github.com/nunocoracao/blowfish/releases/latest/download/config-default.zip -O /tmp/config-default.zip
+    break
+  fi
+done
+
+# Create missing default config files.
+if [ -f /tmp/config-default.zip ]; then
+  echo "Initializing theme configuration files..."
+  unzip -n -d $toplevel /tmp/config-default.zip
+  rm /tmp/config-default.zip
+fi
+
+# Configuration files are organized in the config directory.
+if [ -f $toplevel/hugo.toml ]; then
+  rm $toplevel/hugo.toml
+fi
