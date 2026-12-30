@@ -1,4 +1,4 @@
-# infravulpes-template
+# Welcome to the infravulpes-template
 
 Deploy from this repository template by this template button, using Hugo with Blowfish theme as a Hugo module and deploy to your preferred choice.
 
@@ -6,28 +6,19 @@ Deploy from this repository template by this template button, using Hugo with Bl
 
 Using a [Development Container](https://containers.dev/) for automating installation and configuration of required tools.
 
-## Prerequisite 
+## Installation
 
-### Common
-- Visual Studio Code
-- [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+See the [System requirements](https://code.visualstudio.com/docs/devcontainers/containers#_system-requirements), then follow the steps in [Installation](https://code.visualstudio.com/docs/devcontainers/containers#_installation) from the article [Developing inside a Container](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started")
 
-### Windows
+- [x] Windows
+- [x] macOS
+- [x] Linux
 
-- Windows Subsystem for Linux
-- Docker Desktop
+### Using Visual Studio Code
 
-# Installation
+From the Command Palette choose **Clone Repository in Container Volume...**
+![clone](assets/images/clone-repository-in-container-volume.png "Clone Repository in Container Volume...")
 
-Either [Visual Studio Code method](#visual-studio-code) or using [GitHub Codespaces](#open-in-a-codespace) 
+### Using GitHub Codespaces
 
-## Visual Studio Code
-
-- Use this template, and **Create a new repository** **Open in a codespace**
-- VS Code Command palette 
-- VS Code command palette Dev Containers: **Clone Repository in Container Volume...**
-
-![gitclone](assets/images/clone-repository-in-container-volume.png "Clone Repository in Container Volume...")
-
-## Open in a codespace
-- Use this template, and **Open in a codespace**
+[Open in GitHub Codespaces](https://codespaces.new/john-fox-maule/infravulpes-template)
