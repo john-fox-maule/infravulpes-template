@@ -1,10 +1,12 @@
 # Welcome to the infravulpes-template
 
-Deploy from this repository template by this template button, using Hugo with Blowfish theme as a Hugo module and deploy to your preferred choice.
+This repository deploys an ready to use infraStructure documentation site. using [Hugo](https://gohugo.io/) with [Blowfish](https://github.com/nunocoracao/blowfish) theme as a Hugo module and deploy to your deployment method of choice. Built using a [Development Container](https://containers.dev/) for automating installation and configuration of required tools.
 
 ![INFRAVULPES](assets/images/screenshot.png)
 
-Using a [Development Container](https://containers.dev/) for automating installation and configuration of required tools.
+## Using GitHub Codespaces
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/john-fox-maule/infravulpes-template?quickstart=1)
 
 ## Installation
 
@@ -14,11 +16,10 @@ See the [System requirements](https://code.visualstudio.com/docs/devcontainers/c
 - [x] macOS
 - [x] Linux
 
-### Using Visual Studio Code
-
 From the Command Palette choose **Clone Repository in Container Volume...**
+
 ![clone](assets/images/clone-repository-in-container-volume.png "Clone Repository in Container Volume...")
 
-### Using GitHub Codespaces
+## Deployment
 
-[Open in GitHub Codespaces](https://codespaces.new/john-fox-maule/infravulpes-template)
+Choose a [Deployment method](https://gohugo.io/host-and-deploy/deployment-methods/)
